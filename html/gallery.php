@@ -47,6 +47,7 @@ if (isset($_FILES['image'])) {
     <title>ArtSpace Gallery</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/gallery.css">
+    <link rel="stylesheet" href="../css/shared.css">
 </head>
 <body>
     <div class="container">
