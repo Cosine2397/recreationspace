@@ -5,13 +5,15 @@
 html {
     background-image: none;
     background: url(../images/BgImg.jpg);
-    font-family: Poppins;
+    font-family: Poppins, sans-serif;
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
 }
 html, body {
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
 }
 a {
     color:white;
@@ -21,10 +23,12 @@ a {
 h1 {
     color: white;
     font-weight: 800;
-    font-size: 50px;
+    font-size: clamp(2rem, 6vw, 50px);
+    line-height: 1.1;
 }
-.RecreationWord {
-    line-height: 0.5em;
+.text-content p {
+    margin-top: 16px;
+    line-height: 1.6;
 }
 .DirCardContainer {
     display: flex;
@@ -32,7 +36,7 @@ h1 {
     justify-content: center;
 }
 .DirCard {
-    width: 60%;
+    width: 100%;
     max-width: 900px; 
     min-height: 350px; 
     color: #f0f0f0;
@@ -42,7 +46,8 @@ h1 {
     border-top: 1px solid rgba(255, 255,255, 0.3);
     border-left: 1px solid rgba(255,255,255, 0.3);
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    padding: 15px;
+    padding: clamp(16px, 3vw, 36px);
+    gap: 24px;
     box-sizing: border-box;
     border-radius: 30px;
     display: flex;
@@ -54,86 +59,70 @@ p {
     color: white;
 }
 .NavBtns {
+    display: grid;
     width: 100%;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
 }
+
 .NavBtns a {
-    transition: 400ms;
-}
-.NavBtns a:hover {
-    scale: 1.08;
-    background-color: white;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    min-height: 44px;
     border-radius: 10px;
-    padding: 5px;
+    transition: background-color 180ms, color 180ms;
+}
+
+.NavBtns a:is(:hover, :focus-visible) {
+    background-color: white;
     color: black;
 }
+
 .contentBox {
     display: flex;
+    width: 100%;
     align-items: center;
-    gap: 30px; /* Added some gap for better spacing */
+    justify-content: space-between;
+    gap: var(--section-gap);
 }
+
 .contentBox img {
     width: 40%;
     height: auto;
     border-radius: 16px;
 }
-#clock, #days {
-    font-weight: bold;
-    color: white;
-    font-size: 3rem;
-}
-.date {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    align-items: flex-start;
-}
 body {
     display: flex;
     flex-direction: column;
     justify-content: center;
+    padding: 24px var(--gutter);
+    max-width: calc(900px + 2 * var(--gutter));
+    margin-inline: auto;
+    gap: 16px;
 }
 
-/* --- ANIMATION STYLES --- */
-
-/* Initial state for elements before animation */
-.hidden {
-    opacity: 0;
-    transform: translateY(20px);
+.date {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    color: white;
+    font-size: clamp(1.3rem, 5vw, 3rem);
+    font-variant-numeric: tabular-nums;
 }
 
-/* Animation keyframes for a slide-in and fade-in effect */
+@media (max-width: 42rem) {
+    .NavBtns { grid-template-columns: repeat(2, 1fr); }
+    .contentBox { flex-direction: column; align-items: stretch; }
+    .contentBox img { width: 100%; max-height: 28svh; object-fit: cover; }
+    .DirCard { gap: 16px; }
+}
+
 @keyframes slide-up {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(12px); }
 }
 
-/*
-  The `slide-in` animation is applied to a class added by JavaScript,
-  and each element has a different delay to create a staggered effect.
-*/
-.slide-in {
-    animation: slide-up 0.8s ease-out forwards;
-}
-
-/* Delay for the different elements */
-.date.slide-in {
-    animation-delay: 0.2s;
-}
-.DirCard.slide-in {
-    animation-delay: 0.5s;
-}
-.text-content.slide-in {
-    animation-delay: 1s;
-}
-.contentBox img.slide-in {
-    animation-delay: 1.2s;
-}
+.animate-on-load { animation: slide-up 380ms ease-out backwards; }
+.DirCard { animation-delay: 50ms; }
+.contentBox .animate-on-load { animation-delay: 100ms; }

@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Snake Game with Coupons</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake Game with Coupons</title>
 <style>
   body {
     margin: 0;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -16,6 +18,8 @@
   }
 
   .game-wrapper {
+    width: min(424px, 100% - 32px);
+    padding-block: 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -23,6 +27,9 @@
   }
 
   canvas {
+    max-width: 100%;
+    height: auto;
+    box-sizing: border-box;
     background: rgba(255,255,255,0.08);
     backdrop-filter: blur(12px);
     border: 2px solid rgba(255,255,255,0.4);
@@ -32,12 +39,14 @@
   .controls {
     display: flex;
     justify-content: space-between;
-    width: 420px;
+    align-items: center;
+    width: 100%;
     gap: 10px;
   }
 
   button {
     padding: 10px 18px;
+    min-height: 44px;
     border: none;
     border-radius: 8px;
     cursor: pointer;
@@ -57,12 +66,14 @@
     backdrop-filter: blur(8px);
     padding: 12px;
     border-radius: 10px;
-    width: 400px;
+    width: 100%;
+    box-sizing: border-box;
     text-align: left;
     font-size: 14px;
     line-height: 1.4em;
   }
 </style>
+  <link rel="stylesheet" href="../css/shared.css">
 </head>
 <body>
 <div class="game-wrapper">

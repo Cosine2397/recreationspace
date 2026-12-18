@@ -7,6 +7,9 @@ let clickTimes = 1;
 let currentSongIndex = -1;
 let isPlaying = false;
 let audioElement = new Audio();
+const musicButton = document.querySelector(".MusicDiscContainer");
+audioElement.addEventListener("playing", () => musicButton.setAttribute("aria-pressed", "true"));
+audioElement.addEventListener("pause", () => musicButton.setAttribute("aria-pressed", "false"));
 
 // Handle song ending naturally
 audioElement.addEventListener("ended", function () {
@@ -38,6 +41,7 @@ function PlayMusic() {
 
   audioElement.src = MusicLibrary[currentSongIndex];
   audioElement.play().catch(function (error) {
+    if (error.name !== "AbortError") StopMusic();
     console.log("Audio playback error:", error);
   });
 

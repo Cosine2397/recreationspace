@@ -6,17 +6,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Menu</title>
+    <link rel="stylesheet" href="../css/shared.css">
 </head>
 <body>
-<div class="navbar">
-    <a href="../html/Main.html" class="nav-menu">Recreation Space</a>
-    <a href="../html/Cafe.html" class="nav-menu">Cafe</a>
-    <a href="../html/GameCorner.html" class="nav-menu">Game Corner</a>
-    <a href="../html/AboutUs.html" class="nav-menu">About Us</a>
-</div>
+<nav id="top" class="site-nav" aria-label="Main">
+    <a href="Main.html">Recreation Space</a>
+    <a href="Cafe.html">Cafe</a>
+    <a href="GameCorner.html">Games Corner</a>
+    <a href="ArtSpace.html">Art Space</a>
+    <a href="AboutUs.html">About Us</a>
+</nav>
+
+<nav class="menu-links" aria-label="Menu sections">
+    <a href="#top" aria-label="Back to top">↑</a>
+    <a href="#hot">Hot</a>
+    <a href="#cold">Cold</a>
+    <a href="#desserts">Desserts</a>
+    <a href="#cart">Cart</a>
+</nav>
 
 <div class="menu">
-    <h2>Hot Beverages</h2>
+    <h2 id="hot">Hot Beverages</h2>
     <div class="menu-grid">
         <div class="menu-card">
             <img src="../images/expres.jpg" alt="Espresso">
@@ -83,7 +93,7 @@
         </div>
     </div>
 
-    <h2>Cold Beverages</h2>
+    <h2 id="cold">Cold Beverages</h2>
     <div class="menu-grid">
         <div class="menu-card">
             <img src="../images/americano.jpg" alt="Iced Americano">
@@ -129,7 +139,7 @@
         </div>
     </div>
 
-    <h2>Desserts</h2>
+    <h2 id="desserts">Desserts</h2>
     <div class="menu-grid">
         <div class="menu-card">
             <img src="../images/tiramisu.jpg" alt="Smoky Chocolate Tiramisu">
@@ -196,7 +206,7 @@
         </div>
     </div>
 </div>
-<div class="cart">
+<div class="cart" id="cart">
     <div class="cart-header">
         <h2 style="color: #ffffb4; padding-bottom: 10px; margin: 0;;">Your Cart</h2>
         <button id="clear-cart">Clear Cart</button>

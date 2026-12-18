@@ -135,7 +135,7 @@ const cartItems = [];
         cartItems.length = 0;
         updateCart();
         // Scroll to cart box after auto-purchase
-        document.querySelector('.cart').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.querySelector('.cart').scrollIntoView({ block: 'center' });
     }
 
     // Cancel order button
@@ -162,7 +162,7 @@ const cartItems = [];
                 li.className = "cart-item";
                 li.innerHTML = `
                     <div class="item-info">
-                        ${item.name}
+                        <span class="item-name">${item.name}</span>
                         <button class="cart-qty-btn" data-action="decrement" data-index="${index}">-</button>
                         <span class="cart-qty-value">${qty}</span>
                         <button class="cart-qty-btn" data-action="increment" data-index="${index}">+</button>
@@ -245,7 +245,7 @@ const cartItems = [];
         quizScore = score;
         updateCart();
         // Scroll to cart box after returning from quiz with discount
-        document.querySelector('.cart').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.querySelector('.cart').scrollIntoView({ block: 'center' });
     }
     
     function showOrderModal() {
@@ -300,9 +300,5 @@ const cartItems = [];
         }, 3000);
     }
     
-    // Initialize cart
-    updateCart();
-    // Initialize cart
-    updateCart();
     // Initialize cart
     updateCart();

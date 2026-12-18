@@ -1,0 +1,88 @@
+/* Common layout and navigation. Each section keeps its own colors and type. */
+:root {
+    --gutter: clamp(16px, 4vw, 48px);
+    --section-gap: clamp(24px, 4vw, 48px);
+    --nav-color: #ffffb4;
+    scroll-padding-top: 16px;
+}
+
+.site-nav {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: min(100%, 1280px);
+    margin-inline: auto;
+    padding: 16px var(--gutter);
+    gap: 8px;
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    color: var(--nav-color);
+}
+
+.site-nav a {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 8px;
+    text-align: center;
+    text-decoration: none;
+    line-height: 1.4;
+    color: inherit;
+    transition: transform 180ms ease-out, color 180ms, background-color 180ms;
+}
+
+.site-nav [aria-current="page"], .menu-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .site-nav a:hover { transform: scale(1.05); }
+}
+
+@media (max-width: 52rem) {
+    .site-nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        padding-block: 12px;
+    }
+    .site-nav a { padding-inline: 2px; }
+    .site-nav a:first-child { grid-column: 1 / -1; }
+    .site-nav:has(.MusicDiscContainer) a:first-child {
+        grid-column: 1 / -2;
+        justify-self: start;
+    }
+    .MusicDiscContainer {
+        grid-area: 1 / -2 / 2 / -1;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 36rem) {
+    .site-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .site-nav:has(.MusicDiscContainer) a:first-child {
+        grid-column: 1 / -1;
+        margin-right: 64px;
+        grid-row: 1;
+        justify-self: stretch;
+    }
+}
+
+:is(a, button, input):focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
