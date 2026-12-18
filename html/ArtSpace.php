@@ -110,17 +110,21 @@ $targetDir = "uploads/";
     }
     /* Responsive */
     @media (max-width: 768px) {
+        .navbar { flex-direction: column; gap: 12px; padding: 16px; }
+        .nav-links { display: flex; flex-wrap: wrap; justify-content: center; }
+        .hero { padding: 32px var(--gutter); }
         .hero h1 { font-size: 2.5rem; }
         .gallery-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <link rel="stylesheet" href="../css/shared.css">
 </head>
 <body>
   
   <nav class="navbar">
-    <a href="#" class="logo">ArtSpace</a>
+    <a href="ArtSpace.html" class="logo">ArtSpace</a>
     <div class="nav-links">
-      <a href="ArtSpace.php" class="active">Gallery</a>
+      <a href="ArtSpace.php" class="active" aria-current="page">Gallery</a>
       <a href="gallery.php">Manage</a>
     </div>
   </nav>
