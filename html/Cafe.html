@@ -8,29 +8,30 @@
     <link rel="stylesheet" href="../css/Cafe.css" />
     <script src="../js/Cafe.js" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/shared.css">
 </head>
 
 <body>
     <div id="block1">
-        <div class="NavBarHolder">
-            <div id="NavBar">
-                <a href="../html/Main.html">Recreation Space</a>
-                <a href="../html/GameCorner.html">Games Corner</a>
-                <div class="MusicDiscContainer" onclick="Music()">
-                    <img src="../images/catDisc.jpg" class="MusicDisc" alt="Music Player Icon">
-                    <p class="MusicDiscLabel">Music</p>
-                </div>
-                <a href="../html/ArtSpace.html">Art space</a>
-                <a href="../html/aboutus.html">About us</a>
-            </div>
-        </div>
-            <div class="BlockOneSubBlock">
+        <nav class="site-nav" aria-label="Main">
+            <a href="Main.html">Recreation Space</a>
+            <a href="Cafe.html" aria-current="page">Cafe</a>
+            <a href="GameCorner.html">Games Corner</a>
+            <button type="button" class="MusicDiscContainer" onclick="Music()" aria-pressed="false">
+                <img src="../images/catDisc.jpg" class="MusicDisc" alt="">
+                <span class="MusicDiscLabel">Music</span>
+            </button>
+            <a href="ArtSpace.html">Art Space</a>
+            <a href="AboutUs.html">About Us</a>
+        </nav>
+
+        <div class="BlockOneSubBlock">
             <div class="MotoBlock">
                 <h1>Since 1988</h1>
                 <h3>More than just coffee — we brew moments worth pausing for. Every cup carries the warmth of connection, the comfort of a cozy corner, and the joy of slowing down in a busy world.</h3>
                 <div class="MainPageBtns">
                     <a href="../html/menu.html" class="OrderBtn">Order</a>
-                    <a href="../html/GameCorner.html" class="GameBtn">Main</a>
+                    <a href="Main.html" class="GameBtn">Main</a>
                 </div>
             </div>
             <img src="../images/CoffeCup.png" alt="A cup of coffee" class="homeCafeImg" />
