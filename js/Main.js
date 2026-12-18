@@ -19,17 +19,3 @@ function getDay() {
 }
 setInterval(getDay, 20000);
 getDay();
-
-
-// --- NEW CODE FOR DYNAMIC ANIMATIONS ---
-
-document.addEventListener("DOMContentLoaded", () => {
-  const elementsToAnimate = document.querySelectorAll(".animate-on-load");
-
-  elementsToAnimate.forEach((element) => {
-      // Remove the hidden class and add the slide-in class
-      // to trigger the CSS animation
-      element.classList.remove("hidden");
-      element.classList.add("slide-in");
-  });
-});
