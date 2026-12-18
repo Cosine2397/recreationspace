@@ -1,67 +1,65 @@
-let BackBtn = document.getElementById("backBtn");
-let ForwardBtn = document.getElementById("forwardBtn");
-let Box = document.getElementsByClassName("card-wrapper")[0];
-let DotsContainer = document.getElementsByClassName("dots-container")[0];
+const track = document.querySelector(".card-wrapper");
+const cards = [...track.querySelectorAll(".card")];
+const previous = document.getElementById("backBtn");
+const next = document.getElementById("forwardBtn");
+const pagination = document.querySelector(".dots-container");
+let positions = [];
+let current = -1;
 
-if (Box && BackBtn && ForwardBtn && DotsContainer) {
-    let cards = document.getElementsByClassName("card");
-    // Initial dot creation
-    for (let i = 0; i < cards.length; i++) {
-        let dot = document.createElement("span");
-        dot.classList.add("dot");
-        dot.dataset.index = i;
-        DotsContainer.appendChild(dot);
-    }
-    
-    let dots = document.getElementsByClassName("dot");
-
-    function updateDots() {
-        if (!cards.length) return; // Prevent error if no cards exist
-        const currentCardIndex = Math.round(Box.scrollLeft / cards[0].offsetWidth);
-        
-        for (let i = 0; i < dots.length; i++) {
-            dots[i].classList.remove("active");
-        }
-        
-        if (dots[currentCardIndex]) {
-            dots[currentCardIndex].classList.add("active");
-        }
-    }
-
-    // Set the first dot to active on page load
-    updateDots();
-
-    // Add scroll event listener to update dots on scroll
-    Box.addEventListener("scroll", () => {
-        updateDots();
+function updatePosition() {
+    // Snap positions include both the card width and the gap.
+    const left = track.scrollLeft;
+    const nearestIndex = positions.reduce((nearest, offset, index) =>
+        Math.abs(offset - left) < Math.abs(positions[nearest] - left) ? index : nearest, 0);
+    if (current === nearestIndex) return;
+    current = nearestIndex;
+    previous.disabled = current === 0;
+    next.disabled = current === positions.length - 1;
+    [...pagination.children].forEach((dot, index) => {
+        dot.setAttribute("aria-current", String(index === current));
     });
-
-    // Event listeners for the buttons
-    BackBtn.addEventListener("click", () => {
-        if (cards.length) {
-            Box.scrollLeft -= cards[0].offsetWidth;
-        }
-    });
-
-    ForwardBtn.addEventListener("click", () => {
-        if (cards.length) {
-            Box.scrollLeft += cards[0].offsetWidth;
-        }
-    });
-} else {
-    console.error("One or more elements for the carousel were not found.");
 }
 
-// --- TOAST NOTIFICATION CODE (REMAINS THE SAME) ---
-let cards = document.querySelectorAll(".card");
+function goTo(index) {
+    if (positions[index] !== undefined) track.scrollTo({ left: positions[index] });
+}
+
+function measureEvents() {
+    const visible = Number(getComputedStyle(track).getPropertyValue("--visible"));
+    const count = Math.max(1, cards.length - visible + 1);
+    const start = cards[0].offsetLeft;
+    positions = cards.slice(0, count).map(card => card.offsetLeft - start);
+    if (pagination.childElementCount !== count) {
+        current = -1;
+        pagination.replaceChildren();
+        positions.forEach((_, index) => {
+            const dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "dot";
+            dot.setAttribute("aria-label", "Show events from " + cards[index].querySelector("span").textContent);
+            dot.addEventListener("click", () => goTo(index));
+            pagination.appendChild(dot);
+        });
+    }
+    updatePosition();
+}
+
+previous.addEventListener("click", () => goTo(current - 1));
+next.addEventListener("click", () => goTo(current + 1));
+track.addEventListener("scroll", updatePosition, { passive: true });
+const resize = new ResizeObserver(measureEvents);
+resize.observe(track);
+// At the mobile breakpoint the track can retain its width while the card count changes.
+resize.observe(cards[0]);
+measureEvents();
+
 let notificationBox = document.getElementById("notificationBox");
 let notificationMessage = document.querySelector(".toast-message");
 let closeBtn = document.querySelector(".toast-close-btn");
 let timeoutId = null;
 
 cards.forEach(card => {
-    card.addEventListener("click", (event) => {
-        event.preventDefault(); // Prevents the link from navigating
+    card.addEventListener("click", () => {
 
         if (timeoutId) {
             clearTimeout(timeoutId);
@@ -82,20 +80,4 @@ closeBtn.addEventListener("click", () => {
     if (timeoutId) {
         clearTimeout(timeoutId);
     }
-});
-
-
-// --- NEW CODE FOR DYNAMIC PAGE ANIMATIONS ---
-document.addEventListener("DOMContentLoaded", () => {
-    // Select all elements that need to animate on load
-    const elementsToAnimate = document.querySelectorAll(".animate-on-load");
-
-    elementsToAnimate.forEach((element, index) => {
-        // For individual cards, we'll apply a staggered delay
-        if (element.classList.contains('card')) {
-            element.style.animationDelay = `${0.8 + index * 0.1}s`; // Staggered start after card-container
-        }
-        // Remove the hidden class to trigger the CSS animation
-        element.classList.remove("hidden");
-    });
 });
