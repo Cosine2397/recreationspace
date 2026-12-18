@@ -6,23 +6,25 @@
     <title>Main</title>
     <link rel="stylesheet" href="../css/Main.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/shared.css">
 </head>
 <body>
-    <div class="date animate-on-load hidden">
+    <div class="date animate-on-load">
         <div id="clock"></div>
         <div id="days"></div>
     </div>
-    <div class="DirCardContainer">
-        <div class="DirCard animate-on-load hidden">
+    <main class="DirCardContainer">
+        <div class="DirCard animate-on-load">
 
-            <div class="NavBtns">
-                <a href="../html/Cafe.html">Cafe</a>
-                <a href="../html/GameCorner.html">Games Corner</a>
-                <a href="../html/ArtSpace.html">Art Space</a>
-            </div>
+            <nav class="NavBtns" aria-label="Main">
+                <a href="Cafe.html">Cafe</a>
+                <a href="GameCorner.html">Games Corner</a>
+                <a href="ArtSpace.html">Art Space</a>
+                <a href="AboutUs.html">About Us</a>
+            </nav>
 
             <div class="contentBox">
-                <div class="text-content animate-on-load hidden">
+                <div class="text-content animate-on-load">
                     <h1 class="RecreationWord">Recreation</h1>
                     <h1>Space</h1>
                     <p>
@@ -30,10 +32,10 @@
                         where we promote nature and peace.
                     </p>
                 </div>
-                <img src="../images/BgImg.jpg" alt="" class="animate-on-load hidden">
+                <img src="../images/BgImg.jpg" alt="" class="animate-on-load">
             </div> 
         </div>
-    </div>
+    </main>
+    <script src="../js/Main.js"></script>
 </body>
-<script src="../js/Main.js"></script>
 </html>
