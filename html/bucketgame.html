@@ -14,13 +14,14 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    height: 100vh;
+    min-height: 100vh;
     color: #ffffb4;
     position: relative;
     overflow-x: hidden;
   }
 
   #gameArea {
+    width: min(510px, 100% - 32px);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -28,7 +29,8 @@
   }
 
   #gameTitle {
-    font-size: 48px;
+    font-size: clamp(1.75rem, 5vw, 48px);
+    text-align: center;
     color: #ffffb4;
     text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
     margin-bottom: 5px;
@@ -41,7 +43,13 @@
     text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
   }
 
+  .board { position: relative; width: 100%; }
   canvas {
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    display: block;
+    touch-action: none;
     background: #ffffb4;
     border: 5px solid #4e342e;
     border-radius: 15px;
@@ -78,21 +86,17 @@
   }
 
   #startBtn {
-    top: 280px;
+    top: 50%;
     left: 50%;
-    transform: translateX(-50%);
+    translate: -50% -50%;
   }
 
-  #exitBtn {
-    top: 20px;
-    right: 20px;
-  }
+  #exitBtn { top: 20px; right: 20px; }
+  #playAgainBtn { position: static; margin-top: 20px; display: none; }
 
-  #playAgainBtn {
-    top: 350px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: none;
+  @media (max-width: 48rem) {
+    #gameArea { margin-top: 80px; }
+    #exitBtn { top: 16px; right: 16px; }
   }
 
   /* Game Over overlay */
@@ -100,8 +104,8 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 500px;
-    height: 600px;
+    width: 100%;
+    height: 100%;
     background: rgba(4,40,32,0.9);
     display: flex;
     flex-direction: column;
@@ -117,23 +121,24 @@
     z-index: 10;
   }
 </style>
+  <link rel="stylesheet" href="../css/shared.css">
 </head>
 <body>
 
 <div id="gameArea">
   <div id="gameTitle">Coffee Bean Catch</div>
   <div id="score">Score: 0</div> <!-- Moved below title, smaller text -->
-  <canvas id="gameCanvas" width="500" height="600"></canvas>
+  <div class="board">
+    <canvas id="gameCanvas" width="500" height="600"></canvas>
+    <button id="startBtn" class="game-button">Start</button>
+    <div id="gameOverOverlay">
+      <div>Game Over!</div>
+      <div id="finalScore" style="margin-top: 20px; font-size: 24px;"></div>
+      <button id="playAgainBtn" class="game-button">Play Again</button>
+    </div>
+  </div>
 </div>
-
-<button id="startBtn" class="game-button">Start</button>
 <button id="exitBtn" class="game-button">Exit</button>
-<button id="playAgainBtn" class="game-button">Play Again</button>
-
-<div id="gameOverOverlay">
-  <div>Game Over!</div>
-  <div id="finalScore" style="margin-top: 20px; font-size: 24px;"></div>
-</div>
 
 <script>
 const canvas = document.getElementById("gameCanvas");
@@ -190,6 +195,7 @@ function moveBeans(stableBucket=false){
 
 // End Game
 function endGame(){
+  stopGameInterval();
   gameOver=true;
   gameOverOverlay.style.display="flex";
   finalScore.innerText = "Final Score: " + score;
@@ -242,15 +248,32 @@ function stopGameInterval(){ clearInterval(beanInterval); }
 document.addEventListener("keydown",e=>{ if(!gameStarted) return; if(e.key==="ArrowRight"||e.key==="d") bucket.dx=bucket.speed; if(e.key==="ArrowLeft"||e.key==="a") bucket.dx=-bucket.speed; });
 document.addEventListener("keyup",e=>{ if(!gameStarted) return; if(["ArrowRight","ArrowLeft","a","d"].includes(e.key)) bucket.dx=0; });
 
-// Drag bucket
-canvas.addEventListener("mousedown",e=>{ if(!gameStarted) return; let rect=canvas.getBoundingClientRect(); let mouseX=e.clientX-rect.left; let mouseY=e.clientY-rect.top; if(mouseX>=bucket.x&&mouseX<=bucket.x+bucket.width && mouseY>=bucket.y&&mouseY<=bucket.y+bucket.height) isDragging=true; });
-canvas.addEventListener("mousemove",e=>{ if(!isDragging) return; let rect=canvas.getBoundingClientRect(); bucket.x=e.clientX-rect.left-bucket.width/2; if(bucket.x<0) bucket.x=0; if(bucket.x+bucket.width>canvas.width) bucket.x=canvas.width-bucket.width; });
-canvas.addEventListener("mouseup",()=>isDragging=false);
-canvas.addEventListener("mouseleave",()=>isDragging=false);
+// Convert pointer positions to the original canvas coordinates at any display size.
+function boardPoint(event) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (event.clientX - rect.left - canvas.clientLeft) * canvas.width / canvas.clientWidth,
+    y: (event.clientY - rect.top - canvas.clientTop) * canvas.height / canvas.clientHeight
+  };
+}
+
+canvas.addEventListener("pointerdown", event => {
+  if (!gameStarted || gameOver) return;
+  const {x, y} = boardPoint(event);
+  if (x >= bucket.x && x <= bucket.x + bucket.width && y >= bucket.y && y <= bucket.y + bucket.height) {
+    canvas.setPointerCapture(event.pointerId);
+    isDragging = true;
+  }
+});
+canvas.addEventListener("pointermove", event => {
+  if (!isDragging || gameOver) return;
+  bucket.x = Math.max(0, Math.min(canvas.width - bucket.width, boardPoint(event).x - bucket.width / 2));
+});
+canvas.addEventListener("lostpointercapture", () => { isDragging = false; });
 
 // Buttons
 startBtn.addEventListener("click", startGame);
-exitBtn.addEventListener("click",()=>{ alert("Thanks for playing!"); window.location.reload(); });
+exitBtn.addEventListener("click",()=>{ window.location.href = "GameCorner.html"; });
 playAgainBtn.addEventListener("click", startGame);
 
 // Start preview
